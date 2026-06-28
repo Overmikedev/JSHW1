@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Posts</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+
+</head>
+<body>
+
+<h2>Important date</h2>
+
+<button id="addBtn">Add date</button>
+
+<div id="container"></div>
+
+
+<script>
+  const container = document.getElementById("container");
+  const addBtn = document.getElementById("addBtn");
+
+  addBtn.addEventListener("click", addDateForm);
+
+  function addDateForm() {
+
+    const div = document.createElement("div");
+    div.className = "card";
+
+    div.innerHTML = `
+        <input type="date">
+
+        <select>
+            <option>День народження</option>
+            <option>Професійне свято</option>
+            <option>День першої зустрічі</option>
+            <option>Річниця весілля</option>
+            <option>Інше</option>
+        </select>
+
+        <button class="delete">Видалити</button>
+    `;
+
+    div.querySelector(".delete").addEventListener("click", () => {
+      div.remove();
+    });
+
+    container.appendChild(div);
+  }
+</script>
+</body>
+</html>
